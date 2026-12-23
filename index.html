@@ -77,5 +77,13 @@
 </div>
 <div class="fw copy">© 2026 Vyrqelio. All rights reserved.</div>
 </footer>
+<script>
+(function(){
+var h=document.querySelector('.vh'),b=h.querySelector('.burger');
+b.onclick=function(){b.setAttribute('aria-expanded',h.classList.toggle('open'))};
+h.querySelectorAll('.has button').forEach(function(t){t.onclick=function(){t.setAttribute('aria-expanded',t.closest('.has').classList.toggle('show'))}});
+h.querySelectorAll('.menu a').forEach(function(a){a.onclick=function(){h.classList.remove('open');b.setAttribute('aria-expanded',false);a.blur()}});
+})();
+</script>
 </body>
 </html>
