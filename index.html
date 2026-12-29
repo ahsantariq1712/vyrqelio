@@ -51,6 +51,46 @@
 </ol>
 </section>
 
+<section class="vt" id="team">
+<h2>Meet our team</h2>
+<p class="vt-sub">The people behind your project.</p>
+<div class="vt-grid">
+<article class="vt-card">
+<div class="vt-photo"><span><img src="ahsan.jpg" alt=""></div>
+<div class="vt-info"><h3>Ahsan Tariq</h3><p class="vt-role">Founder &amp; CEO</p><p class="vt-tag">Strategic Leadership &amp; Digital Growth</p><p>Sets the company’s direction and helps clients turn business goals into clear digital growth plans.</p></div>
+</article>
+<article class="vt-card">
+<div class="vt-photo"><img src="hasnain.jpg" alt=""></div>
+<div class="vt-info"><h3>Mirza Hasnain Baig</h3><p class="vt-role">Lead UI/UX Designer</p><p class="vt-tag">User Experience &amp; Interface Design</p><p>Designs clean, easy-to-use interfaces that guide visitors smoothly from first click to action.</p></div>
+</article>
+<article class="vt-card">
+<div class="vt-photo"><span>ST</span><img src="salman.jpg" alt=""></div>
+<div class="vt-info"><h3>Salman Tariq</h3><p class="vt-role">AI Solutions Developer</p><p class="vt-tag">Artificial Intelligence &amp; Automation</p><p>Builds AI tools and automated workflows that save time and simplify everyday business tasks.</p></div>
+</article>
+<article class="vt-card">
+<div class="vt-photo"><img src="mubashir.jpg" alt=""></div>
+<div class="vt-info"><h3>Mubashir Hassan</h3><p class="vt-role">Performance Marketing Specialist</p><p class="vt-tag">Social Media Advertising &amp; Paid Campaigns</p><p>Plans, tests and refines paid campaigns, with a close eye on budget and results.</p></div>
+</article>
+<article class="vt-card">
+<div class="vt-photo"><img src="aimal.jpg" alt=""></div>
+<div class="vt-info"><h3>Aimal</h3><p class="vt-role">Shopify &amp; E-commerce Developer</p><p class="vt-tag">Shopify Stores &amp; E-commerce Solutions</p><p>Creates Shopify stores that are easy to manage and make shopping simple for customers.</p></div>
+</article>
+<article class="vt-card">
+<div class="vt-photo"><img src="saleha khan.jpg" alt=""></div>
+<div class="vt-info"><h3>Saleha Khan</h3><p class="vt-role">Creative Graphic Designer</p><p class="vt-tag">Visual Branding &amp; Creative Design</p><p>Shapes brand visuals, social posts and marketing material with a consistent, memorable style.</p></div>
+</article>
+<article class="vt-card">
+<div class="vt-photo"><img src="ahmad.jpg" alt=""></div>
+<div class="vt-info"><h3>Ahmad Ali</h3><p class="vt-role">Shopify &amp; WordPress Developer</p><p class="vt-tag">E-commerce Development &amp; Website Solutions</p><p>Develops responsive business websites and online stores on Shopify and WordPress.</p></div>
+</article>
+<article class="vt-card">
+<div class="vt-photo"><img src="areebaaa.jpg" alt=""></div>
+<div class="vt-info"><h3>Areeba</h3><p class="vt-role">E-commerce Operations Specialist</p><p class="vt-tag">Daraz, Amazon &amp; Shopify Store Manager</p><p>Handles product listings and day-to-day store operations across Daraz, Amazon and Shopify.</p></div>
+</article>
+</div>
+</section>
+
+
 <section id="why">
 <h2>Why work with Vyrqelio</h2>
 <p class="sub">Straight answers to what clients usually ask.</p>
@@ -85,5 +125,32 @@ h.querySelectorAll('.has button').forEach(function(t){t.onclick=function(){t.set
 h.querySelectorAll('.menu a').forEach(function(a){a.onclick=function(){h.classList.remove('open');b.setAttribute('aria-expanded',false);a.blur()}});
 })();
 </script>
+//team section JS//
+<script>
+(function(){
+var sec=document.getElementById('team');if(!sec)return;var g=sec.querySelector('.vt-grid'),orig=[].slice.call(g.children);
+var desk=matchMedia('(min-width:1025px)'),still=matchMedia('(prefers-reduced-motion:reduce)'),order;
+var nav=document.createElement('div');nav.className='vt-nav';
+nav.innerHTML='<button type="button">Previous</button><button type="button">Next</button>';
+g.after(nav);
+function paint(){order.forEach(function(c,i){var d=Math.min(i,3);c.style.zIndex=order.length-i;c.style.opacity=i>3?0:1;c.style.pointerEvents=i?'none':'auto';c.style.transform='translate('+[0,16,-16,8][d]+'px,'+d*10+'px) rotate('+[0,5,-5,8][d]+'deg)'})}
+function next(dir){var c=order[0];c.style.transform='translateX('+dir*130+'%) rotate('+dir*16+'deg)';c.style.opacity=0;setTimeout(function(){order.push(order.shift());paint()},250)}
+nav.firstChild.onclick=function(){order.unshift(order.pop());paint()};
+nav.lastChild.onclick=function(){next(-1)};
+orig.forEach(function(c){var x=null,dx=0;
+c.onpointerdown=function(e){if(desk.matches||c!==order[0])return;x=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+c.onpointermove=function(e){if(x===null)return;dx=e.clientX-x;c.style.transform='translateX('+dx+'px) rotate('+dx/18+'deg)'};
+c.onpointerup=c.onpointercancel=function(e){if(x===null)return;x=null;c.style.transition='';if(e.type==='pointerup'&&Math.abs(dx)>70)next(dx>0?1:-1);else paint()};
+});
+function setup(){
+g.className='vt-grid';g.innerHTML='';
+orig.forEach(function(c){c.removeAttribute('style');g.appendChild(c)});
+if(!desk.matches){g.classList.add('deck');order=orig.slice();paint()}
+else if(!still.matches){g.classList.add('run');orig.forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');g.appendChild(k)})}
+}
+desk.addEventListener('change',setup);setup();
+})();
+</script>
+
 </body>
 </html>

@@ -102,3 +102,46 @@ h1{font-size:2rem}
 section{padding-top:64px}
 .btn,.vf .btn{display:block;text-align:center;margin-right:0}
 }
+/* team section css */
+.vt,.vt *{box-sizing:border-box;margin:0;padding:0}
+.vt{padding:96px 0 0;color:#fff;font:400 15px/1.7 Inter,Arial,sans-serif}
+.vt h2{font:700 46px/1.15 'Cormorant Garamond',Georgia,serif;text-align:center}
+.vt h2:after{content:"";display:block;width:70px;height:3px;background:#8b0000;margin:14px auto}
+.vt .vt-sub{text-align:center;color:#bdbdbd;margin-bottom:40px}
+.vt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.vt-card{background:#0d0d0d;border:1px solid #2a2a2a;transition:border-color .3s,transform .3s}
+.vt-card:hover{border-color:#8b0000;transform:translateY(-6px)}
+.vt-photo{aspect-ratio:4/5;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1c1c1c,#3d0000);border-bottom:3px solid #8b0000;overflow:hidden}
+.vt-photo span{font:600 64px 'Cormorant Garamond',Georgia,serif}
+.vt-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vt-info{padding:20px}
+.vt h3{font:700 25px/1.2 'Cormorant Garamond',Georgia,serif}
+.vt p{color:#bdbdbd}
+.vt .vt-role{color:#fff;font-weight:600;margin-top:6px}
+.vt .vt-tag{font-size:13px;border-bottom:1px solid #8b0000;padding-bottom:12px;margin-bottom:12px}
+@media(max-width:1024px){.vt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.vt{padding-top:64px}.vt h2{font-size:36px}.vt-grid{grid-template-columns:minmax(0,1fr);max-width:360px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.vt-card{transition:none}}
+.vt{overflow:hidden}
+.vt-nav{display:none}
+@media(min-width:1025px){
+.vt .vt-grid.run{display:flex;width:max-content;gap:0;padding-top:8px;animation:vtmove 45s linear infinite}
+.vt .run .vt-card{width:280px;flex:none;margin-right:20px}
+.vt .run:hover{animation-play-state:paused}
+}
+@keyframes vtmove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:1024px){
+.vt .vt-grid.deck{display:grid;grid-template-columns:minmax(0,1fr);max-width:260px;margin:auto;padding:12px 0 56px}
+.vt .deck .vt-card{grid-area:1/1;touch-action:pan-y;cursor:grab;user-select:none;transition:transform .35s,opacity .35s;box-shadow:0 8px 24px #000}
+.vt .deck .vt-card img{pointer-events:none}
+.vt .vt-nav{display:flex;justify-content:center;gap:16px;margin-top:8px}
+.vt-nav button{background:#000;color:#fff;border:1px solid #8b0000;padding:10px 26px;cursor:pointer}
+}
+@media (min-width: 1025px) {
+  html, body { overflow-x: hidden; overflow-x: clip; }
+  main .vt {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+  
+}
