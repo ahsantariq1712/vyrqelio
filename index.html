@@ -40,6 +40,27 @@
 </div>
 </section>
 
+<section class="vp" id="projects">
+<h2>Our projects</h2>
+<p class="vp-sub">A selection of work we have delivered.</p>
+<div class="vp-logos"><ul><li><span>JVCTY</span></li><li><span>jenza leather</span></li><li><span>Smarts Choice</span></li><li><span>North Snow</span></li><li><span>loadingitsol</span></li><li><span>bogeyvet</span></li></ul></div>
+<div class="vp-filter"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="web" aria-pressed="false">Websites</button><button type="button" data-f="social" aria-pressed="false">Social media</button><button type="button" data-f="brand" aria-pressed="false">Branding</button><button type="button" data-f="store" aria-pressed="false">E-commerce</button></div>
+<div class="vp-grid">
+<article class="vp-card" data-c="web"><div class="vp-img"><img src="project1.jpg" alt=""></div>
+<div class="vp-txt"><p class="vp-cat">Website</p><h3>Loading IT Solutions</h3><p>what the client needed and what we delivered.</p></div></article>
+<article class="vp-card" data-c="social"><div class="vp-img"><img src="project7.jpg" alt=""></div>
+<div class="vp-txt"><p class="vp-cat">E E-commerce Store</p><h3>Smarts Choice</h3><p>what the client needed and what we delivered.</p></div></article>
+<article class="vp-card" data-c="brand"><div class="vp-img"><img src="project3.PNG" alt=""></div>
+<div class="vp-txt"><p class="vp-cat">Branding</p><h3>Project name 3</h3><p>One or two lines: what the client needed and what we delivered.</p></div></article>
+<article class="vp-card" data-c="store"><div class="vp-img"><img src="project4.PNG" alt=""></div>
+<div class="vp-txt"><p class="vp-cat">E-commerce</p><h3>Project name 4</h3><p>One or two lines: what the client needed and what we delivered.</p></div></article>
+<article class="vp-card" data-c="social"><div class="vp-img"><img src="project5.jpg" alt=""></div>
+<div class="vp-txt"><p class="vp-cat">Social media</p><h3>Project name 5</h3><p>One or two lines: what the client needed and what we delivered.</p></div></article>
+<article class="vp-card" data-c="web"><div class="vp-img"><img src="project6.jpg" alt=""></div>
+<div class="vp-txt"><p class="vp-cat">Website</p><h3>Project name 6</h3><p>One or two lines: what the client needed and what we delivered.</p></div></article>
+</div>
+</section>
+
 <section id="process">
 <h2>How we work</h2>
 <p class="sub">You know what is happening at every step.</p>
@@ -149,6 +170,41 @@ if(!desk.matches){g.classList.add('deck');order=orig.slice();paint()}
 else if(!still.matches){g.classList.add('run');orig.forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');g.appendChild(k)})}
 }
 desk.addEventListener('change',setup);setup();
+})();
+</script>
+
+// project we do section //
+
+<script>
+(function(){
+var s=document.getElementById('projects');if(!s)return;
+var u=s.querySelector('.vp-logos ul');[].slice.call(u.children).forEach(function(l){var k=l.cloneNode(true);k.setAttribute('aria-hidden','true');u.appendChild(k)});
+var b=s.querySelectorAll('.vp-filter button');
+b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});s.querySelectorAll('.vp-card').forEach(function(c){c.hidden=x.dataset.f!=='all'&&c.dataset.c!==x.dataset.f})}});
+})();
+</script>
+<script>
+(function(){
+var s=document.getElementById('projects');if(!s)return;
+var g=s.querySelector('.vp-grid'),a=document.createElement('div'),paused=false;
+a.className='vp-arrows';
+a.innerHTML='<button type="button" aria-label="Previous project">←</button><button type="button" aria-label="Next project">→</button>';
+g.after(a);
+function move(d){
+var c=g.querySelector('.vp-card:not([hidden])');if(!c)return;
+var max=g.scrollWidth-g.clientWidth,x=g.scrollLeft;
+if(d>0&&x>=max-5)g.scrollTo({left:0});
+else if(d<0&&x<=5)g.scrollTo({left:max});
+else g.scrollBy({left:d*(c.offsetWidth+22)});
+}
+a.firstChild.onclick=function(){move(-1)};
+a.lastChild.onclick=function(){move(1)};
+s.querySelectorAll('.vp-filter button').forEach(function(b){b.addEventListener('click',function(){g.scrollLeft=0})});
+[g,a].forEach(function(el){
+['pointerenter','focusin','touchstart'].forEach(function(e){el.addEventListener(e,function(){paused=true},{passive:true})});
+['pointerleave','focusout','touchend'].forEach(function(e){el.addEventListener(e,function(){paused=false},{passive:true})});
+});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){if(!paused)move(1)},3500);
 })();
 </script>
 
